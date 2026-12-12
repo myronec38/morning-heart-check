@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Morning Heart Check | Believers AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f5f1e8;
+  color: #243b32;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+main {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #00000012;
+}
+header { text-align: center; }
+.brand {
+  color: #806329;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+h1 { font-size: 30px; }
+h2 { font-size: 22px; }
+button {
+  width: 100%;
+  min-height: 48px;
+  padding: 14px;
+  margin: 6px 0;
+  border: 0;
+  border-radius: 12px;
+  background: #264e40;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #b28b38;
+  outline-offset: 3px;
+}
+button:disabled { opacity: 0.5; }
+.card {
+  padding: 18px;
+  margin-top: 20px;
+  background: #edf3ed;
+  border-radius: 12px;
+}
+.safety {
+  padding: 15px;
+  margin-top: 25px;
+  background: #fff0e8;
+  border-radius: 12px;
+  color: #722f25;
+}
+a { color: inherit; }
+small {
+  display: block;
+  margin-top: 20px;
+  color: #555;
+}
+footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">BELIEVERS AI</div>
+  <h1>Morning Heart Check</h1>
+  <p>Begin your day with faith, hope and purpose.</p>
+</header>
+<section id="welcome">
+  <h2>Good morning.</h2>
+  <p>Whatever you are carrying today,
+  you are welcome here.</p>
+  <p>This Christian reflection tool offers
+  prepared Scripture, prayer and encouragement.
+  It is not God, a pastor or a licensed counselor.</p>
+  <p>Your selections are not stored or transmitted
+  by this application's code. The hosting provider
+  may process ordinary website access information.</p>
+  <label>
+    <input type="checkbox" id="consent">
+    I understand and choose to continue.
+  </label>
+  <button id="begin" disabled>
+    Begin My Heart Check
+  </button>
+</section>
+<section id="checkin" hidden>
+  <h2 id="question" tabindex="-1">
+    How is your heart this morning?
+  </h2>
+  <button data-mood="grateful">
+    I feel grateful
+  </button>
+  <button data-mood="worried">
+    I feel worried
+  </button>
+  <button data-mood="sad">
+    I feel sad or alone
+  </button>
+  <button data-mood="tired">
+    I feel tired or overwhelmed
+  </button>
+  <button data-mood="uncertain">
+    I need direction
+  </button>
+</section>
+<section id="result" hidden>
+  <h2 id="heading" tabindex="-1"></h2>
+  <div class="card">
+    <h3>Today's Scripture</h3>
+    <p id="verse"></p>
+    <strong id="reference"></strong>
+  </div>
+  <h3>Encouragement</h3>
+  <p id="encouragement"></p>
+  <h3>Morning Prayer</h3>
+  <p id="prayer"></p>
+  <h3>One Step for Today</h3>
+  <p id="action"></p>
+  <button id="restart">
+    Finish or Start Again
+  </button>
+</section>
+<aside class="safety">
+  <strong>Need immediate human support?</strong>
+  <p>If you are in immediate danger,
+  call <a href="tel:911">911</a> in the United States.</p>
+  <p>For emotional distress or suicidal thoughts,
+  call <a href="tel:988">988</a> or text
+  <a href="sms:988">988</a>.</p>
+  <p>Outside the United States, contact your
+  local emergency or crisis service.</p>
+  <p>You can also reach out to a trusted person,
+  pastor or qualified healthcare professional.</p>
+</aside>
+<footer>
+  Believers AI | Morning Heart Check v0.1
+  <small>
+    Scripture-centered. Compassion-first.
+    Safety-first. No saved check-in history.
+  </small>
+</footer>
+</main>
+<script>
+"use strict";
+const responses = {
+  grateful: {
+    heading: "Begin with thanksgiving",
+    verse: "Rejoice evermore.",
+    reference: "1 Thessalonians 5:16 (KJV)",
+    encouragement:
+      "Take time to appreciate the blessings of today, even the small ones.",
+    prayer:
+      "Lord, thank You for another day. Help me recognize Your goodness and extend kindness to others. In Jesus' name, amen.",
+    action:
+      "Name three things you are thankful for today."
+  },
+  worried: {
+    heading: "Bring your concerns to God",
+    verse: "Pray without ceasing.",
+    reference: "1 Thessalonians 5:17 (KJV)",
+    encouragement:
+      "You do not have to solve every problem today. Prayer and practical support can go together.",
+    prayer:
+      "Lord, grant me peace, wisdom and courage. Help me face today's responsibilities one at a time. In Jesus' name, amen.",
+    action:
+      "Choose one manageable task and reach out to someone you trust if you need support."
+  },
+  sad: {
+    heading: "You deserve compassion",
+    verse: "Jesus wept.",
+    reference: "John 11:35 (KJV)",
+    encouragement:
+      "Scripture acknowledges sorrow. You can express grief honestly and seek support without shame.",
+    prayer:
+      "Lord, comfort me in my sorrow. Help me find strength and receive care from others. In Jesus' name, amen.",
+    action:
+      "Contact someone you trust and tell them how you are feeling."
+  },
+  tired: {
+    heading: "Make room for rest",
+    verse:
+      "Come unto me, all ye that labour and are heavy laden, and I will give you rest.",
+    reference: "Matthew 11:28 (KJV)",
+    encouragement:
+      "Rest is important. You do not need to accomplish everything at once.",
+    prayer:
+      "Lord, renew my strength and help me recognize my limits. Guide me through this day. In Jesus' name, amen.",
+    action:
+      "Drink some water and choose one manageable responsibility to begin with."
+  },
+  uncertain: {
+    heading: "Seek wisdom",
+    verse:
+      "Thy word is a lamp unto my feet, and a light unto my path.",
+    reference: "Psalm 119:105 (KJV)",
+    encouragement:
+      "You may not know every answer today. Seek wisdom through Scripture, prayer and trustworthy human guidance.",
+    prayer:
+      "Lord, give me wisdom and patience. Guide my decisions and help me walk faithfully. In Jesus' name, amen.",
+    action:
+      "Identify one decision you need to make and consider who can offer wise advice."
+  }
+};
+const $ = id => document.getElementById(id);
+$("consent").addEventListener("change", () => {
+  $("begin").disabled = !$("consent").checked;
+});
+$("begin").addEventListener("click", () => {
+  if (!$("consent").checked) return;
+  $("welcome").hidden = true;
+  $("checkin").hidden = false;
+  $("question").focus();
+});
+document.querySelectorAll("[data-mood]")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      const response = responses[button.dataset.mood];
+      if (!response) return;
+      Object.keys(response).forEach(key => {
+        $(key).textContent = response[key];
+      });
+      $("checkin").hidden = true;
+      $("result").hidden = false;
+      $("heading").focus();
+    });
+  });
+function reset() {
+  ["heading", "verse", "reference",
+   "encouragement", "prayer", "action"]
+    .forEach(id => $(id).textContent = "");
+  $("result").hidden = true;
+  $("checkin").hidden = true;
+  $("welcome").hidden = false;
+  $("consent").checked = false;
+  $("begin").disabled = true;
+}
+$("restart").addEventListener("click", () => {
+  reset();
+  $("consent").focus();
+});
+window.addEventListener("pageshow", reset);
+</script>
+</body>
+</html>
